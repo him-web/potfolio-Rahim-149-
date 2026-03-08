@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Him Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron', sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* LATAR BELAKANG ENERGI ELEKTRIK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 20% 30%, #a855f733, transparent 40%),
+    radial-gradient(circle at 80% 70%, #ff00c833, transparent 40%),
+    radial-gradient(circle at 50% 50%, #a855f722, transparent 50%);
+  animation:energyMove 10s infinite alternate;
+  z-index:-1;
+}
+
+@keyframes energyMove{
+  0%{transform:scale(1) rotate(0deg);}
+  50%{transform:scale(1.2) rotate(5deg);}
+  100%{transform:scale(1.1) rotate(-5deg);}
+}
+
+/* EFEK PETIR */
+body::after{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:linear-gradient(
+    45deg,
+    transparent,
+    #a855f722,
+    transparent,
+    #ff00c822,
+    transparent
+  );
+  animation:lightningMove 6s linear infinite;
+  z-index:-1;
+}
+
+@keyframes lightningMove{
+  0%{transform:translate(-50%,-50%) rotate(0deg);}
+  100%{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 10%;
+  background:#020617;
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:100;
+}
+
+nav h1{
+  color:#00f5ff;
+  text-shadow:0 0 10px #00f5ff;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+}
+
+nav ul li{
+  margin-left:25px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:#ff00c8;
+}
+
+/* BAGIAN SECTION */
+section{
+  padding:120px 10%;
+  min-height:100vh;
+}
+
+/* HOME */
+#home{
+  display:flex;
+  align-items:center;
+}
+
+.home-text h2{
+  font-size:40px;
+  text-shadow:0 0 10px #a855f7;
+}
+
+.home-text span{
+  color:#ff00c8;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:10px 25px;
+  background:#a855f7;
+  color:white;
+  border-radius:6px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#ff00c8;
+  box-shadow:0 0 15px #ff00c8;
+}
+
+/* ABOUT */
+#about{
+  text-align:center;
+}
+
+/* Container gambar neon */
+.img-neon {
+  position: relative;
+  display: inline-block;
+  border-radius: 50%;
+  margin: 20px auto;
+}
+
+/* Gambar tetap normal */
+.img-neon img {
+  display: block;
+  width: 150px;
+  border-radius: 50%;
+}
+
+/* Garis neon mengelilingi gambar */
+.img-neon::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  border-radius: 50%;
+  border: 3px solid #00f5ff;
+  box-shadow: 0 0 8px #00f5ff, 0 0 15px #00f5ff, 0 0 25px #00f5ff;
+  z-index: -1;
+  animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 5px #00f5ff, 0 0 10px #00f5ff, 0 0 15px #00f5ff; }
+  50% { box-shadow: 0 0 8px #00f5ff, 0 0 15px #00f5ff, 0 0 20px #00f5ff; }
+  100% { box-shadow: 0 0 6px #00f5ff, 0 0 12px #00f5ff, 0 0 18px #00f5ff; }
+}
+
+/* Spasi teks About */
+#about p {
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #e0e0e0;
+  font-size: 16px;
+  text-align: justify;
+}
+
+/* SKILLS */
+.skill-box{
+  max-width:1200px;
+  width:100%;
+  margin-top:40px;
+}
+
+.skill-item{
+  margin-bottom:25px;
+}
+
+.skill-info{
+  margin-bottom:6px;
+  font-size:16px;
+}
+
+.skill-bar{
+  width:100%;
+  height:10px;
+  background:#1e293b;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.skill-fill{
+  height:100%;
+  width:0;
+  border-radius:20px;
+  background:linear-gradient(90deg,#00f5ff,#0066ff);
+  box-shadow:0 0 10px #00f5ff,0 0 20px #0066ff;
+  transition:width 1.5s ease;
+}
+
+/* PORTFOLIO */
+.portfolio-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.project {
+  background: #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #a855f7;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px #a855f7, 0 0 40px #ff00c8;
+}
+
+.project-info {
+  padding: 15px;
+}
+
+.project-info h3 {
+  margin-bottom: 12px;
+}
+
+.project-info p {
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* CONTACT */
+form{
+  max-width:500px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+input, textarea{
+  padding:10px;
+  border:none;
+  border-radius:5px;
+}
+
+button{
+  padding:10px;
+  border:none;
+  background:#a855f7;
+  color:white;
+  cursor:pointer;
+  border-radius:5px;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff00c8;
+  box-shadow:0 0 15px #ff00c8;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#020617;
+  margin-top:50px;
+}
+
+/* CURSOR GLOW */
+.cursor{
+  position:fixed;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#00f5ff;
+  box-shadow:0 0 15px #00f5ff,0 0 30px #00f5ff;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:999;
+}
+
+/* BAGIAN CONTACT */
+.contact-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  margin-top:40px;
+}
+
+.contact-info h3{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.contact-info p{
+  margin-bottom:20px;
+  color:#aaa;
+}
+
+.contact-card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:#1e293b;
+  padding:18px;
+  border-radius:10px;
+  border:1px solid #a855f7;
+  margin-bottom:15px;
+  transition:0.3s;
+}
+
+.contact-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 15px #a855f7;
+}
+
+.contact-icon{
+  font-size:24px;
+}
+
+.contact-card a{
+  color:white;
+  text-decoration:none;
+}
+
+.contact-card a:hover{
+  color:#ff00c8;
+}
+
+.contact-form form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  background:#020617;
+  border:1px solid #a855f7;
+  color:white;
+  padding:10px;
+  border-radius:5px;
+}
+
+.contact-form button{
+  padding:10px;
+  border:none;
+  background:#a855f7;
+  color:white;
+  cursor:pointer;
+  border-radius:5px;
+  transition:0.3s;
+}
+
+.contact-form button:hover{
+  background:#ff00c8;
+  box-shadow:0 0 15px #ff00c8;
+}
+
+#skills{
+  padding:80px 10%;
+}
+
+#skills h2{
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+<div class="cursor"></div>
+
+<nav>
+<h1>Him</h1>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section id="home">
+<div class="home-text">
+<h2>Hi, I'm <span id="typing"></span></h2>
+<p>I build fast, responsive, and modern websites using HTML, CSS, and JavaScript.</p>
+<a href="#portfolio" class="btn">View Portfolio</a>
+</div>
+</section>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="img-neon">
+<img src="5.png" alt="Profile">
+</div>
+<p>I am a student with a strong interest in technology, 
+    especially in web development and digital design. 
+    Currently, I am developing my skills in HTML, CSS, Python, 
+    JavaScript, and MySQL to create modern, responsive, and interactive websites.</p>
+<p>Besides coding, I am also passionate about visual arts such as Illustration and Concept Art. 
+    Combining creativity with technology is my way to create engaging digital experiences.</p>
+<p>I always strive to learn, experiment, and improve my skills to 
+    become a creative and professional developer in the future.</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skill-box">
+<div class="skill-item">
+<div class="skill-info">HTML</div>
+<div class="skill-bar">
+<div class="skill-fill" data-width="80%"></div>
+</div>
+</div>
+<div class="skill-item">
+<div class="skill-info">CSS</div>
+<div class="skill-bar">
+<div class="skill-fill" data-width="70%"></div>
+</div>
+</div>
+<div class="skill-item">
+<div class="skill-info">Python</div>
+<div class="skill-bar">
+<div class="skill-fill" data-width="85%"></div>
+</div>
+</div>
+<div class="skill-item">
+<div class="skill-info">MySQL</div>
+<div class="skill-bar">
+<div class="skill-fill" data-width="75%"></div>
+</div>
+</div>
+<div class="skill-item">
+<div class="skill-info">Illustration</div>
+<div class="skill-bar">
+<div class="skill-fill" data-width="85%"></div>
+</div>
+</div>
+<div class="skill-item">
+<div class="skill-info">Concept Art</div>
+<div class="skill-bar">
+<div class="skill-fill" data-width="80%"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="portfolio">
+<h2>Portfolio</h2>
+<div class="portfolio-container">
+<div class="project">
+<div class="project-info">
+<h3>Portfolio Website</h3>
+<p>Currently being built using HTML, CSS, and JavaScript. 
+    Displays Home, About, Skills, Portfolio, 
+    and Contact sections responsively with modern animations.</p>
+</div>
+</div>
+<div class="project">
+<div class="project-info">
+<h3>Guess the Country Game</h3>
+<p>An interactive game to improve geography knowledge, built with Python and terminal interface.</p>
+</div>
+</div>
+<div class="project">
+<div class="project-info">
+<h3>Illustration</h3>
+<p>This project showcases drawing skills for characters, 
+    landscapes, and creative concepts, combining color, composition, 
+    and details to create engaging visuals.</p>
+</div>
+</div>
+<div class="project">
+<div class="project-info">
+<h3>First Place Achievement</h3>
+<p>Won an English Speech Competition at the junior high school level. 
+    Shows communication skills, confidence, and creativity.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact-container">
+<div class="contact-info">
+<h3>Contact</h3>
+<div class="contact-card">
+<span class="contact-icon">📧</span>
+<div>
+<h4>Email</h4>
+<a href="mailto:rahimhidayat258@gmail.com">rahimhidayat258@gmail.com</a>
+</div>
+</div>
+<div class="contact-card">
+<span class="contact-icon">📸</span>
+<div>
+<h4>Instagram</h4>
+<a href="https://instagram.com/hi.i_m" target="_blank">@hi.i_m</a>
+</div>
+</div>
+<div class="contact-card">
+<span class="contact-icon">💬</span>
+<div>
+<h4>WhatsApp</h4>
+<a href="https://wa.me/6281370602292" target="_blank">Chat on WhatsApp</a>
+</div>
+</div>
+<div class="contact-card">
+<span class="contact-icon">📍</span>
+<div>
+<h4>Location</h4>
+<p>Indonesia</p>
+</div>
+</div>
+</div>
+
+<div class="contact-form">
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="6" placeholder="Your Message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Him</p>
+</footer>
+
+<script>
+const cursor = document.querySelector(".cursor");
+document.addEventListener("mousemove",(e)=>{
+  cursor.style.left = e.clientX+"px";
+  cursor.style.top = e.clientY+"px";
+});
+
+const text = ["Rahim A Hidayat","D 1","Information Systems"];
+let count = 0;
+let index = 0;
+let currentText = "";
+let letter = "";
+
+function type(){
+  if(count === text.length){ count = 0; }
+  currentText = text[count];
+  letter = currentText.slice(0,++index);
+  document.getElementById("typing").textContent = letter;
+  if(letter.length === currentText.length){
+    count++;
+    index = 0;
+    setTimeout(type,1500);
+  }else{
+    setTimeout(type,100);
+  }
+}
+type();
+
+const skills = document.querySelectorAll(".skill-fill");
+function showSkills(){
+  skills.forEach(skill => {
+    const skillTop = skill.getBoundingClientRect().top;
+    const screenHeight = window.innerHeight;
+    if(skillTop < screenHeight){
+      skill.style.width = skill.getAttribute("data-width");
+    }
+  });
+}
+window.addEventListener("scroll",showSkills);
+</script>
+</body>
+</html>
